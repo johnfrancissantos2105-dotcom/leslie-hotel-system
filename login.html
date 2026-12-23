@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="account.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html">Stay Dates</a>
+            <a href="guest-info.html">Guest Info</a>
+            <a href="booking-summary.html">Booking Summary</a>
+            <a href="payment.html">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html" aria-current="page">Sign In</a>
+        </nav>
+    </header>
+
+    <main class="login-main">
+        <h2>Customer Sign In</h2>
+        <p>Sign in to view the customer dashboard.</p>
+        <form id="demo-login-form" class="login-form" action="#" method="post" autocomplete="off">
+            <p>
+                <label for="login-email">Email address:</label><br>
+                <input type="email" id="login-email" autocomplete="off" required>
+            </p>
+            <p>
+                <label for="login-password">Demo password (any value):</label><br>
+                <input type="password" id="login-password" autocomplete="off" required>
+            </p>
+            <p class="login-submit-row"><button type="submit">Log In</button></p>
+        </form>
+        <div class="login-divider"><span>or</span></div>
+        <div class="social-login-options">
+            <button id="facebook-login" class="social-button facebook-button" type="button">
+                <img src="icons/facebook.svg" alt="">Continue with Facebook
+            </button>
+            <button id="google-login" class="social-button google-button" type="button">
+                <img src="icons/google.svg" alt="">Continue with Google
+            </button>
+        </div>
+        <p id="facebook-login-notice" class="account-feedback" role="status" hidden>Facebook sign-in is not connected in this demo. No Facebook credentials are collected.</p>
+        <p id="google-login-notice" class="account-feedback" role="status" hidden>Google sign-in for Gmail accounts is not connected in this demo. No Google credentials are collected.</p>
+        <p class="login-create-link">Don't have an account? <a href="create-account.html">Create an account</a></p>
+        <p><a href="reservation.html">Book a room without signing in</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+</body>
+</html>

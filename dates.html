@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stay Dates | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="reservation-flow.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html" aria-current="page">Stay Dates</a>
+            <a href="guest-info.html">Guest Info</a>
+            <a href="booking-summary.html">Booking Summary</a>
+            <a href="payment.html">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Step 2: Choose Your Stay Dates</h2>
+        <form id="stay-dates-form" action="#" method="get">
+            <p>
+                <label for="check-in">Check-in date:</label><br>
+                <input type="date" id="check-in" name="check-in" required>
+            </p>
+            <p>
+                <label for="check-out">Check-out date:</label><br>
+                <input type="date" id="check-out" name="check-out" required>
+            </p>
+            <p id="stay-dates-error" class="payment-error" role="alert" hidden>Check-out must be after check-in.</p>
+            <p><button type="submit">Continue to room selection</button></p>
+        </form>
+        <p>This demo does not check real-time room availability.</p>
+        <p><a href="guest-info.html">Back to guest information</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+</body>
+</html>

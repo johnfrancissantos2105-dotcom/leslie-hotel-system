@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Details | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html" aria-current="location">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html">Stay Dates</a>
+            <a href="guest-info.html">Guest Info</a>
+            <a href="booking-summary.html">Booking Summary</a>
+            <a href="payment.html">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Room Details</h2>
+        <p id="room-details-intro">Compare the capacity and amenities of each room.</p>
+        <p id="room-details-notice" role="status" hidden></p>
+
+        <section data-room="cozy-single">
+            <h3>Cozy Single Room</h3>
+            <p class="room-price"><strong>₱120 <span>per night</span></strong></p>
+            <ul>
+                <li>Maximum capacity: 1 guest</li>
+                <li>One single bed</li>
+                <li>Private bathroom</li>
+                <li>Free Wi-Fi</li>
+                <li>Air conditioning</li>
+            </ul>
+        </section>
+
+        <section data-room="ocean-double">
+            <h3>Ocean View Double Room</h3>
+            <p class="room-price"><strong>₱180 <span>per night</span></strong></p>
+            <ul>
+                <li>Maximum capacity: 2 guests</li>
+                <li>One queen bed</li>
+                <li>Private bathroom</li>
+                <li>Free Wi-Fi</li>
+                <li>Air conditioning and ocean view</li>
+            </ul>
+        </section>
+
+        <section data-room="family-suite">
+            <h3>Family Suite</h3>
+            <p class="room-price"><strong>₱250 <span>per night</span></strong></p>
+            <ul>
+                <li>Maximum capacity: 4 guests</li>
+                <li>One queen bed and two single beds</li>
+                <li>Private bathroom</li>
+                <li>Free Wi-Fi</li>
+                <li>Air conditioning and sitting area</li>
+            </ul>
+        </section>
+
+        <p><a href="rooms.html">Back to room listings</a></p>
+        <p><a href="room-selection.html">Choose a room</a></p>
+        <p>Ready to book? Continue to choose a payment method.</p>
+        <p><a class="button-link" href="payment.html">Continue to payment</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+
+    <script>
+        const roomDetailsSections = [...document.querySelectorAll("[data-room]")];
+        const requestedRoom = new URLSearchParams(window.location.search).get("room");
+
+        if (requestedRoom) {
+            const selectedRoom = roomDetailsSections.find(section => section.dataset.room === requestedRoom);
+
+            if (selectedRoom) {
+                roomDetailsSections.forEach(section => {
+                    section.hidden = section !== selectedRoom;
+                });
+
+                const roomName = selectedRoom.querySelector("h3").textContent.trim();
+                document.querySelector("main h2").textContent = `${roomName} Details`;
+                document.querySelector("#room-details-intro").textContent = `Capacity and amenities for the ${roomName}.`;
+                document.title = `${roomName} Details | Group 4 Hotel`;
+            } else {
+                const notice = document.querySelector("#room-details-notice");
+                notice.textContent = "That room could not be found. Here are all available room details.";
+                notice.hidden = false;
+            }
+        }
+    </script>
+</body>
+</html>

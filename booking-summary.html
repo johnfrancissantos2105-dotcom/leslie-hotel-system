@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Summary | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="reservation-flow.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html">Stay Dates</a>
+            <a href="guest-info.html">Guest Info</a>
+            <a href="booking-summary.html" aria-current="page">Booking Summary</a>
+            <a href="payment.html">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Step 4: Review Your Booking</h2>
+        <p id="booking-summary-empty" class="demo-notice" hidden>
+            Start with guest information to create a booking summary.
+            <a href="guest-info.html?new=1">Enter guest information</a>
+        </p>
+        <dl id="booking-summary-details" class="booking-summary-list" hidden>
+            <div><dt>Main guest</dt><dd id="summary-guest-name"></dd></div>
+            <div><dt>Email</dt><dd id="summary-guest-email"></dd></div>
+            <div><dt>Contact number</dt><dd id="summary-guest-phone"></dd></div>
+            <div><dt>Current address</dt><dd id="summary-guest-address"></dd></div>
+            <div><dt>Guests</dt><dd id="summary-guest-count"></dd></div>
+            <div><dt>Room</dt><dd id="summary-room"></dd></div>
+            <div><dt>Check-in</dt><dd id="summary-check-in"></dd></div>
+            <div><dt>Check-out</dt><dd id="summary-check-out"></dd></div>
+            <div><dt>Nights</dt><dd id="summary-nights"></dd></div>
+            <div><dt>Price per night</dt><dd id="summary-nightly-rate"></dd></div>
+            <div class="summary-total"><dt>Estimated total</dt><dd id="summary-total"></dd></div>
+        </dl>
+        <p id="booking-summary-actions" hidden>
+            <a class="button-link" href="payment.html">Continue to payment</a>
+        </p>
+        <p><a href="room-selection.html">Back to room selection</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+</body>
+</html>

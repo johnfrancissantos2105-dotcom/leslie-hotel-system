@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="account.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html">Stay Dates</a>
+            <a href="guest-info.html">Guest Info</a>
+            <a href="booking-summary.html">Booking Summary</a>
+            <a href="payment.html">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+        </nav>
+    </header>
+
+    <main class="login-main">
+        <h2>Create an Account</h2>
+        <p>Set up a demo profile to preview the customer dashboard.</p>
+        <form id="demo-create-account-form" class="login-form" action="#" method="post" autocomplete="off">
+            <p>
+                <label for="create-name">Full name:</label><br>
+                <input type="text" id="create-name" name="create-name" autocomplete="off" required>
+            </p>
+            <p>
+                <label for="create-email">Email address:</label><br>
+                <input type="email" id="create-email" name="create-email" autocomplete="off" required>
+            </p>
+            <p>
+                <label for="create-password">Demo password:</label><br>
+                <input type="password" id="create-password" autocomplete="off" required>
+            </p>
+            <p>
+                <label for="confirm-password">Confirm demo password:</label><br>
+                <input type="password" id="confirm-password" autocomplete="off" required>
+            </p>
+            <p id="create-account-error" class="account-feedback" role="alert" hidden>Passwords do not match.</p>
+            <p><button type="submit">Create demo account</button></p>
+        </form>
+        <p class="login-create-link">Already have a demo profile? <a href="login.html">Sign in</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="reservation-flow.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html">Stay Dates</a>
+            <a href="guest-info.html">Guest Info</a>
+            <a href="booking-summary.html">Booking Summary</a>
+            <a href="payment.html" aria-current="page">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+        </nav>
+    </header>
+
+    <main class="payment-page">
+        <h2>Step 5: Choose a Payment Method</h2>
+        <p>Select how you would like to pay for your stay.</p>
+        <p id="payment-booking-summary" class="payment-booking-summary" hidden></p>
+        <p id="payment-booking-note" class="demo-notice" hidden></p>
+        <p class="demo-notice"><strong>Demo checkout:</strong> no payment is processed and no reservation is saved.</p>
+
+        <form id="payment-method-form">
+            <fieldset class="payment-methods">
+                <legend>Available methods</legend>
+                <label class="payment-option">
+                    <input type="radio" name="payment-method" value="gcash" required>
+                    <span class="payment-mark gcash-mark">
+                        <img src="payment-logos/gcash.svg" alt="">
+                    </span>
+                    <span class="payment-option-copy">
+                        <strong>GCash</strong>
+                        <small>Continue to the GCash checkout step</small>
+                    </span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment-method" value="card" required>
+                    <span class="payment-option-copy">
+                        <span class="payment-option-title-row">
+                            <strong>Credit or debit card</strong>
+                            <span class="card-brand-logos" role="img" aria-label="Mastercard, Visa, American Express, and JCB">
+                                <img src="payment-logos/mastercard.svg" alt="">
+                                <img src="payment-logos/visa.svg" alt="">
+                                <img src="payment-logos/american-express.svg" alt="">
+                                <img src="payment-logos/jcb.svg" alt="">
+                            </span>
+                        </span>
+                        <small>Continue to the secure card checkout step</small>
+                    </span>
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment-method" value="cash" required>
+                    <span class="payment-option-copy">
+                        <strong>Cash at the hotel</strong>
+                        <small>Pay at the front desk when you arrive</small>
+                    </span>
+                </label>
+            </fieldset>
+            <p id="payment-error" class="payment-error" role="alert" hidden>Select a payment method to continue.</p>
+            <button type="submit">Continue to payment</button>
+        </form>
+
+        <section id="payment-checkout" class="payment-checkout" aria-live="polite" hidden>
+            <p class="hero-eyebrow">Next step</p>
+            <h3 id="checkout-title" tabindex="-1"></h3>
+            <p id="checkout-description"></p>
+            <button id="confirm-demo-payment" type="button">Confirm demo selection</button>
+            <button id="change-payment-method" class="payment-back-button" type="button">Choose another method</button>
+            <p id="payment-result" class="payment-result" role="status" tabindex="-1" hidden></p>
+        </section>
+
+        <p><a href="booking-summary.html">Back to booking summary</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+
+</body>
+</html>

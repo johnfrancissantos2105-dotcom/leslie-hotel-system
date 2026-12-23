@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Information | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="reservation-flow.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html">Stay Dates</a>
+            <a href="guest-info.html" aria-current="page">Guest Info</a>
+            <a href="booking-summary.html">Booking Summary</a>
+            <a href="payment.html">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Sign In</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Step 1: Guest Information</h2>
+        <p>Enter the main guest's contact details and current address.</p>
+        <form id="guest-info-form" action="#" method="post">
+            <p>
+                <label for="guest-name">Full name:</label><br>
+                <input type="text" id="guest-name" name="guest-name" required>
+            </p>
+            <p>
+                <label for="guest-email">Email address:</label><br>
+                <input type="email" id="guest-email" name="guest-email" required>
+            </p>
+            <p>
+                <label for="guest-phone">Contact number:</label><br>
+                <input type="tel" id="guest-phone" name="guest-phone" required>
+            </p>
+            <p>
+                <label for="guest-address">Current address:</label><br>
+                <textarea id="guest-address" name="guest-address" rows="3" autocomplete="street-address" required></textarea>
+            </p>
+            <p>
+                <label for="guest-count">Number of guests:</label><br>
+                <input type="number" id="guest-count" name="guest-count" min="1" max="4" value="1" required>
+            </p>
+            <p>
+                <label for="guest-id-photo">Photo of one valid ID (JPG, PNG, or WEBP; up to 5 MB):</label><br>
+                <input type="file" id="guest-id-photo" class="id-photo-input" accept="image/jpeg,image/png,image/webp" aria-required="true" aria-describedby="guest-id-help guest-id-error">
+                <label for="guest-id-photo" class="id-photo-link">Click here to insert a valid ID</label>
+                <span id="guest-id-help" class="form-help">Demo only: the image is previewed on this page and is not uploaded, saved, or verified. Do not select a real ID until secure verification is available.</span>
+                <span id="guest-id-error" class="form-error" role="alert" hidden></span>
+            </p>
+            <div id="guest-id-preview" class="id-photo-preview" hidden>
+                <img id="guest-id-preview-image" alt="Preview of the selected ID image">
+            </div>
+            <p><button type="submit">Continue to stay dates</button></p>
+        </form>
+
+        <p><a href="reservation.html">Back to reservation start</a></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+</body>
+</html>

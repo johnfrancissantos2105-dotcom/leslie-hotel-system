@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Group 4 Hotel</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="account.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <img src="harborlight-logo.svg" alt="">
+            <span>Group 4 Hotel</span>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="rooms.html">Rooms</a>
+            <a href="reservation.html">Reservation</a>
+            <a href="dates.html">Stay Dates</a>
+            <a href="guest-info.html">Guest Info</a>
+            <a href="booking-summary.html">Booking Summary</a>
+            <a href="payment.html">Payment</a>
+            <a href="contact.html">Contact</a>
+            <a href="dashboard.html" aria-current="page">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="account-main">
+        <h2>Customer Dashboard</h2>
+        <p id="dashboard-welcome">Sign in to view your dashboard.</p>
+        <p class="demo-notice"><strong>Prototype dashboard:</strong> account and reservation details are only available in this browser tab and are not saved by the hotel. There is no real sign-in, payment processing, or ID verification.</p>
+        <p id="dashboard-login-required" class="dashboard-empty" hidden>
+            Please <a href="login.html">sign in</a> to open the demo dashboard.
+        </p>
+
+        <div id="customer-dashboard" class="dashboard-shell" hidden>
+            <aside class="dashboard-sidebar">
+                <h3>Account Menu</h3>
+                <nav class="dashboard-nav" aria-label="Dashboard sections">
+                    <a href="#overview">Overview</a>
+                    <a href="#my-reservations">My Reservations</a>
+                    <a href="#book-a-room">Book a Room</a>
+                    <a href="#payments">Payments and Receipts</a>
+                    <a href="#my-profile">My Profile</a>
+                    <a href="#id-verification">ID Verification</a>
+                    <a href="#notifications">Notifications</a>
+                </nav>
+                <button id="demo-sign-out" type="button">Sign Out</button>
+            </aside>
+
+            <div class="dashboard-content">
+                <section id="overview">
+                    <h3>Overview</h3>
+                    <div class="dashboard-metrics">
+                        <article>
+                            <h4>Next stay</h4>
+                            <p id="dashboard-next-stay">No stay booked</p>
+                        </article>
+                        <article>
+                            <h4>Reservation status</h4>
+                            <p id="dashboard-reservation-status">No active reservation</p>
+                        </article>
+                        <article>
+                            <h4>Stay dates</h4>
+                            <p id="dashboard-stay-dates">—</p>
+                        </article>
+                        <article>
+                            <h4>Room</h4>
+                            <p id="dashboard-room">—</p>
+                        </article>
+                        <article>
+                            <h4>Amount due (estimate)</h4>
+                            <p id="dashboard-amount-due">—</p>
+                        </article>
+                    </div>
+                    <p id="dashboard-booking-status" class="dashboard-status">No demo booking is in progress.</p>
+                </section>
+
+                <section id="my-reservations">
+                    <h3>My Reservations</h3>
+                    <article id="dashboard-reservation-card" class="dashboard-reservation-card" hidden>
+                        <p class="dashboard-status">Demo draft only — not confirmed or saved as a real reservation.</p>
+                        <dl class="booking-summary-list">
+                            <div><dt>Room</dt><dd id="dashboard-booking-room"></dd></div>
+                            <div><dt>Dates</dt><dd id="dashboard-booking-dates"></dd></div>
+                            <div><dt>Guests</dt><dd id="dashboard-booking-guests"></dd></div>
+                            <div><dt>Estimated total</dt><dd id="dashboard-booking-total"></dd></div>
+                        </dl>
+                        <div class="dashboard-actions">
+                            <a class="button-link" href="booking-summary.html">View details</a>
+                            <a class="button-link secondary" href="dates.html">Change dates</a>
+                            <button id="demo-cancel-request" type="button">Request cancellation</button>
+                        </div>
+                        <p id="demo-cancel-message" class="account-status" role="status" hidden>Cancellation requests are not saved in this demo. Contact the hotel for help.</p>
+                    </article>
+                </section>
+
+                <section id="book-a-room">
+                    <h3>Book a Room</h3>
+                    <p>Start the guest information, dates, room, summary, and payment steps.</p>
+                    <a class="button-link" href="reservation.html">Start a reservation</a>
+                </section>
+
+                <section id="payments">
+                    <h3>Payments and Receipts</h3>
+                    <p>Payment method: <strong id="dashboard-payment-method">None selected</strong></p>
+                    <p class="dashboard-empty">No payment has been processed and no receipt is available in this demo. Card payments require a secure hosted payment provider.</p>
+                </section>
+
+                <section id="my-profile">
+                    <h3>My Profile</h3>
+                    <p>Edit demo profile details for this browser tab.</p>
+                    <form id="account-profile-form" class="dashboard-profile-form" action="#" method="post">
+                        <p>
+                            <label for="profile-name">Full name:</label><br>
+                            <input type="text" id="profile-name" name="profile-name" autocomplete="name" required>
+                        </p>
+                        <p>
+                            <label for="profile-email">Email address:</label><br>
+                            <input type="email" id="profile-email" name="profile-email" autocomplete="email" required>
+                        </p>
+                        <p>
+                            <label for="profile-phone">Contact number:</label><br>
+                            <input type="tel" id="profile-phone" name="profile-phone" autocomplete="tel">
+                        </p>
+                        <p class="profile-full-width">
+                            <label for="profile-address">Current address:</label><br>
+                            <textarea id="profile-address" name="profile-address" rows="3" autocomplete="street-address"></textarea>
+                        </p>
+                        <p class="profile-full-width"><button type="submit">Save profile</button></p>
+                    </form>
+                    <p id="profile-save-status" class="account-status" role="status" hidden>Profile updated in this browser tab.</p>
+                </section>
+
+                <section id="id-verification">
+                    <h3>ID Verification</h3>
+                    <p class="dashboard-empty">Not available in this demo. No identity documents are collected or verified here.</p>
+                </section>
+
+                <section id="notifications">
+                    <h3>Notifications</h3>
+                    <p class="dashboard-empty">No notifications yet. Booking confirmations and reminders require a real account backend.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Group 4 Hotel</p>
+    </footer>
+</body>
+</html>
