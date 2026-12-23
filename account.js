@@ -226,6 +226,6 @@
         Object.keys(sessionStorage)
             .filter(key => key.startsWith(storagePrefix))
             .forEach(key => sessionStorage.removeItem(key));
-        window.location.assign("login.html");
+        window.location.replace("login.html");
     });
 })();

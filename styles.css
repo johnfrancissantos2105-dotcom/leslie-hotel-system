@@ -102,6 +102,10 @@ a:hover {
     display: block;
     width: clamp(2.8rem, 5vw, 3.8rem);
     height: clamp(2.8rem, 5vw, 3.8rem);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
     filter: drop-shadow(0 2px 8px rgba(228, 191, 98, 0.22));
 }
 

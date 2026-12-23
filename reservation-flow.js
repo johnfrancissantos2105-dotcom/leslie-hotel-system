@@ -245,8 +245,7 @@
             paymentSummary.textContent = `${booking.room.name} · ${formatDate(booking.checkIn)} to ${formatDate(booking.checkOut)} · ${booking.nights} night(s) · Estimated total ${formatPrice(booking.total)}`;
             paymentSummary.hidden = false;
         } else {
-            paymentNote.textContent = "Complete the guest, dates, room, and summary steps first for a full reservation.";
-            paymentNote.hidden = false;
+            paymentNote.hidden = true;
         }
     }
 
